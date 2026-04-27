@@ -1,0 +1,30 @@
+R_DEF: Internal format may change without notice
+local
+drawable chip_background
+id btnBet10
+id btnBet100
+id btnBet25
+id btnBet50
+id btnClearBet
+id btnDeal
+id btnDouble
+id btnHit
+id btnStand
+id cardDealer
+id cardPlayer
+id layoutBetting
+id layoutGameButtons
+id tvBalance
+id tvBet
+id tvDealerCards
+id tvDealerScore
+id tvPlayerCards
+id tvPlayerScore
+id tvStatus
+layout activity_main
+mipmap ic_launcher
+mipmap ic_launcher_round
+string app_name
+style ActionButton
+style ChipButton
+style Theme.Blackjack

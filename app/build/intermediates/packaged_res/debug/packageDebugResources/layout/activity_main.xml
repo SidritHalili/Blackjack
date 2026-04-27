@@ -1,0 +1,270 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#1a6b2a"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <!-- Header -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="♠ BLACKJACK ♥"
+            android:textSize="28sp"
+            android:textStyle="bold"
+            android:textColor="#FFD700"
+            android:gravity="center"
+            android:fontFamily="serif"
+            android:layout_marginBottom="8dp"
+            android:shadowColor="#000000"
+            android:shadowDx="2"
+            android:shadowDy="2"
+            android:shadowRadius="4" />
+
+        <!-- Balance & Bet Row -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:layout_marginBottom="12dp">
+
+            <TextView
+                android:id="@+id/tvBalance"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="💰 Balance: $1000"
+                android:textSize="16sp"
+                android:textColor="#FFFFFF"
+                android:gravity="center"
+                android:background="@drawable/chip_background"
+                android:padding="8dp"/>
+
+            <View android:layout_width="8dp" android:layout_height="1dp"/>
+
+            <TextView
+                android:id="@+id/tvBet"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="🎯 Bet: $0"
+                android:textSize="16sp"
+                android:textColor="#FFFFFF"
+                android:gravity="center"
+                android:background="@drawable/chip_background"
+                android:padding="8dp"/>
+        </LinearLayout>
+
+        <!-- Dealer Area -->
+        <androidx.cardview.widget.CardView
+            android:id="@+id/cardDealer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:cardCornerRadius="16dp"
+            app:cardBackgroundColor="#0d4a1a"
+            app:cardElevation="8dp"
+            android:layout_marginBottom="12dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="DEALER"
+                    android:textSize="12sp"
+                    android:textColor="#90EE90"
+                    android:letterSpacing="0.2"
+                    android:gravity="center"/>
+
+                <TextView
+                    android:id="@+id/tvDealerCards"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="🂠 🂠"
+                    android:textSize="36sp"
+                    android:gravity="center"
+                    android:textColor="#FFFFFF"
+                    android:layout_marginVertical="8dp"/>
+
+                <TextView
+                    android:id="@+id/tvDealerScore"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Score: ?"
+                    android:textSize="14sp"
+                    android:textColor="#90EE90"
+                    android:gravity="center"/>
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+        <!-- Status Message -->
+        <TextView
+            android:id="@+id/tvStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Place your bet and deal!"
+            android:textSize="18sp"
+            android:textColor="#FFD700"
+            android:textStyle="bold"
+            android:gravity="center"
+            android:layout_marginVertical="8dp"
+            android:minHeight="56dp"/>
+
+        <!-- Player Area -->
+        <androidx.cardview.widget.CardView
+            android:id="@+id/cardPlayer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:cardCornerRadius="16dp"
+            app:cardBackgroundColor="#0d4a1a"
+            app:cardElevation="8dp"
+            android:layout_marginBottom="16dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="YOU"
+                    android:textSize="12sp"
+                    android:textColor="#90EE90"
+                    android:letterSpacing="0.2"
+                    android:gravity="center"/>
+
+                <TextView
+                    android:id="@+id/tvPlayerCards"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="🂠 🂠"
+                    android:textSize="36sp"
+                    android:gravity="center"
+                    android:textColor="#FFFFFF"
+                    android:layout_marginVertical="8dp"/>
+
+                <TextView
+                    android:id="@+id/tvPlayerScore"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Score: ?"
+                    android:textSize="14sp"
+                    android:textColor="#90EE90"
+                    android:gravity="center"/>
+            </LinearLayout>
+        </androidx.cardview.widget.CardView>
+
+        <!-- Betting Buttons -->
+        <LinearLayout
+            android:id="@+id/layoutBetting"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="visible">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="PLACE YOUR BET"
+                android:textSize="12sp"
+                android:textColor="#90EE90"
+                android:gravity="center"
+                android:letterSpacing="0.2"
+                android:layout_marginBottom="8dp"/>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center"
+                android:layout_marginBottom="8dp">
+
+                <Button
+                    android:id="@+id/btnBet10"
+                    style="@style/ChipButton"
+                    android:text="$10"/>
+
+                <Button
+                    android:id="@+id/btnBet25"
+                    style="@style/ChipButton"
+                    android:text="$25"/>
+
+                <Button
+                    android:id="@+id/btnBet50"
+                    style="@style/ChipButton"
+                    android:text="$50"/>
+
+                <Button
+                    android:id="@+id/btnBet100"
+                    style="@style/ChipButton"
+                    android:text="$100"/>
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center"
+                android:layout_marginBottom="8dp">
+
+                <Button
+                    android:id="@+id/btnClearBet"
+                    style="@style/ActionButton"
+                    android:text="Clear Bet"
+                    android:backgroundTint="#9E9E9E"
+                    android:layout_marginEnd="8dp"/>
+
+                <Button
+                    android:id="@+id/btnDeal"
+                    style="@style/ActionButton"
+                    android:text="🃏 DEAL"
+                    android:backgroundTint="#c0392b"/>
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Game Action Buttons -->
+        <LinearLayout
+            android:id="@+id/layoutGameButtons"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:visibility="gone">
+
+            <Button
+                android:id="@+id/btnHit"
+                style="@style/ActionButton"
+                android:text="👊 HIT"
+                android:backgroundTint="#27ae60"
+                android:layout_marginEnd="8dp"/>
+
+            <Button
+                android:id="@+id/btnStand"
+                style="@style/ActionButton"
+                android:text="✋ STAND"
+                android:backgroundTint="#e67e22"
+                android:layout_marginEnd="8dp"/>
+
+            <Button
+                android:id="@+id/btnDouble"
+                style="@style/ActionButton"
+                android:text="2X DOUBLE"
+                android:backgroundTint="#8e44ad"/>
+        </LinearLayout>
+
+    </LinearLayout>
+</ScrollView>
